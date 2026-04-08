@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DGSN Cameroun | Assistant virtuel institutionnel</title>
+    <meta name="description"
+        content="Assistant virtuel web de la DGSN du Cameroun : actualités, services, suivi des dossiers, CNI, passeports et espace administrateur." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div id="appLoader" class="app-loader hidden" aria-live="polite">
+        <div class="loader-spinner"></div>
+        <span>Chargement sécurisé…</span>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <header class="topbar">
+        <div>🇨🇲 République du Cameroun • Délégation Générale à la Sûreté Nationale</div>
+        <div>📞 Standard : +237 222 22 01 01</div>
+        <div>🛡️ Portail institutionnel sécurisé</div>
+    </header>
+
+    <nav class="navbar">
+        <a href="#accueil" class="brand">
+            <span class="brand-logo" aria-label="Logo placeholder Police Camerounaise">
+                <span>★</span>
+            </span>
+            <span>
+                <strong>DGSN Cameroun</strong>
+                <small>Loyalisme et Dévouement</small>
+            </span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+
+        <div class="nav-links" id="navLinks">
+            <a class="nav-link active" href="#accueil">Accueil</a>
+            <a class="nav-link" href="#services">Services</a>
+            <a class="nav-link" href="#actualites">Actualités</a>
+            <a class="nav-link" href="#suivi">Suivi dossier</a>
+            <a class="nav-link" href="#cni-produites">CNI produites</a>
+            <a class="nav-link" href="#chat">Assistant IA</a>
+            <a class="nav-link" href="#admin">Admin</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="accueil" class="hero section-hero">
+            <div class="hero-slider" aria-hidden="true">
+                <article class="hero-slide slide-1 active">
+                    <div class="slide-caption">Placeholder visuel — Immeuble siège DGSN</div>
+                </article>
+                <article class="hero-slide slide-2">
+                    <div class="slide-caption">Placeholder visuel — Centre national d’enrôlement</div>
+                </article>
+                <article class="hero-slide slide-3">
+                    <div class="slide-caption">Placeholder visuel — Centre de production des passeports</div>
+                </article>
+            </div>
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+                <div class="hero-badge">Plateforme numérique institutionnelle</div>
+                <h1>Assistant virtuel web de la <span>DGSN</span> pour la Police Camerounaise</h1>
+                <p class="hero-text">
+                    Consultation des actualités, services publics, suivi de courrier, suivi CNI &amp; passeport,
+                    consultation des CNI produites et assistance intelligente sur les procédures officielles.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#suivi" class="btn btn-primary">Suivre un dossier</a>
+                    <a href="#chat" class="btn btn-secondary">Parler à l’assistant</a>
+                </div>
+
+                <div class="hero-features">
+                    <div class="feature-pill">🔐 API REST sécurisée</div>
+                    <div class="feature-pill">🗃️ MySQL</div>
+                    <div class="feature-pill">🔊 Lecture audio Web Speech</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Espace citoyen</span>
+                    <h2>Services DGSN &amp; contacts utiles</h2>
+                    <p>Informations publiques dynamiques provenant de la base MySQL et administrables depuis le tableau
+                        de bord.</p>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <h3 class="sub-heading">🏢 Services</h3>
+                        <div id="servicesList" class="cards-grid"></div>
+                    </div>
+                    <aside class="side-panel">
+                        <h3 class="sub-heading">☎️ Contacts en temps réel</h3>
+                        <div id="contactsList" class="stack-list"></div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section id="actualites" class="section section-alt">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Fil d’actualité</span>
+                    <h2>Communiqués &amp; informations récentes</h2>
+                    <p>Mises à jour dynamiques publiées par l’administration DGSN.</p>
+                </div>
+
+                <div id="actualitesList" class="news-grid"></div>
+
+                <div class="pagination">
+                    <button id="newsPrevBtn" class="btn btn-ghost" type="button">← Précédent</button>
+                    <span id="newsPageInfo" class="page-info">Page 1 / 1</span>
+                    <button id="newsNextBtn" class="btn btn-ghost" type="button">Suivant →</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="suivi" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Suivi administratif</span>
+                    <h2>Courrier, CNI et passeports</h2>
+                    <p>Suivez vos démarches à partir de votre numéro d’enregistrement ou de votre récépissé.</p>
+                </div>
+
+                <div class="tracking-grid">
+                    <article class="panel-card">
+                        <h3>📁 Suivi courrier administratif</h3>
+                        <form id="courrierForm" class="form-grid">
+                            <label>
+                                Numéro d’enregistrement
+                                <input id="courrierRef" type="text" placeholder="Ex: DGSN-CM-2026-001" required />
+                            </label>
+                            <button class="btn btn-primary" type="submit">Rechercher</button>
+                        </form>
+                        <div id="courrierResult" class="result-box muted-box">Aucun dossier recherché pour le moment.
+                        </div>
+                    </article>
+
+                    <article class="panel-card">
+                        <h3>🪪 Suivi CNI &amp; passeport</h3>
+                        <form id="cniForm" class="form-grid two-cols-form">
+                            <label>
+                                Numéro de récépissé
+                                <input id="cniRecepisse" type="text" placeholder="Ex: REC-CNI-2026-004" required />
+                            </label>
+                            <label>
+                                Nom
+                                <input id="cniNom" type="text" placeholder="Ex: NGONO" required />
+                            </label>
+                            <button class="btn btn-primary" type="submit">Consulter le statut</button>
+                        </form>
+                        <div id="cniResult" class="result-box muted-box">Renseignez les informations pour afficher le
+                            statut.</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="cni-produites" class="section section-alt">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Consultation publique</span>
+                    <h2>CNI produites disponibles</h2>
+                    <p>Filtrage par centre d’enrôlement et poste d’identification.</p>
+                </div>
+
+                <form id="cniFilterForm" class="filter-bar">
+                    <input id="centreFilter" type="text" placeholder="Centre d’enrôlement : Yaoundé, Douala…" />
+                    <input id="posteFilter" type="text" placeholder="Poste d’identification" />
+                    <button class="btn btn-primary" type="submit">Filtrer</button>
+                </form>
+
+                <div id="producedList" class="cards-grid"></div>
+
+                <div class="pagination">
+                    <button id="cniPrevBtn" class="btn btn-ghost" type="button">← Précédent</button>
+                    <span id="cniPageInfo" class="page-info">Page 1 / 1</span>
+                    <button id="cniNextBtn" class="btn btn-ghost" type="button">Suivant →</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="chat" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Assistant virtuel IA</span>
+                    <h2>Questions fréquentes sur les procédures DGSN</h2>
+                    <p>Réponses automatiques via logique conditionnelle et route backend <code>/chat</code>.</p>
+                </div>
+
+                <div class="chat-layout">
+                    <article class="panel-card chat-panel">
+                        <div id="chatMessages" class="chat-messages">
+                            <div class="chat-row assistant">
+                                <div class="chat-bubble assistant-bubble">
+                                    <p>Bienvenue. Je peux vous aider pour les procédures CNI, passeport, délais
+                                        officiels et services DGSN.</p>
+                                    <button class="icon-btn speak-bubble" type="button"
+                                        data-speak="Bienvenue. Je peux vous aider pour les procédures CNI, passeport, délais officiels et services DGSN.">🔊</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chip-row">
+                            <button class="chip" type="button">Quels sont les délais de passeport ?</button>
+                            <button class="chip" type="button">Comment suivre ma CNI ?</button>
+                            <button class="chip" type="button">Quels services sont disponibles ?</button>
+                        </div>
+
+                        <form id="chatForm" class="chat-form">
+                            <textarea id="chatInput" rows="3" placeholder="Posez votre question ici…"
+                                required></textarea>
+                            <div class="chat-actions">
+                                <button id="speakQuestionBtn" class="btn btn-ghost" type="button">🔊 Lire la
+                                    question</button>
+                                <button class="btn btn-primary" type="submit">Envoyer</button>
+                            </div>
+                        </form>
+                    </article>
+
+                    <aside class="side-panel">
+                        <h3 class="sub-heading">💡 Exemples de demandes</h3>
+                        <ul class="hint-list">
+                            <li>Procédure de renouvellement de CNI</li>
+                            <li>Délais estimés de production d’un passeport</li>
+                            <li>Horaires d’accueil des services</li>
+                            <li>Statut de retrait d’une CNI produite</li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section id="admin" class="section section-alt">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Espace administrateur</span>
+                    <h2>Authentification sécurisée &amp; dashboard</h2>
+                    <p>Connexion JWT, gestion des contenus, dossiers et statistiques métier.</p>
+                </div>
+
+                <div class="admin-wrapper">
+                    <article id="adminLoginCard" class="panel-card admin-login-card">
+                        <h3>🔐 Connexion administrateur</h3>
+                        <form id="loginForm" class="form-grid">
+                            <label>
+                                Email
+                                <input id="loginEmail" type="email" value="admin@dgsn.cm" required />
+                            </label>
+                            <label>
+                                Mot de passe
+                                <input id="loginPassword" type="password" value="admin123" required />
+                            </label>
+                            <button class="btn btn-primary" type="submit">Se connecter</button>
+                        </form>
+                        <p class="admin-help">Compte de test : <strong>admin@dgsn.cm</strong> /
+                            <strong>admin123</strong></p>
+                    </article>
+
+                    <div id="dashboard" class="dashboard hidden">
+                        <div class="dashboard-head panel-card">
+                            <div>
+                                <h3>📊 Tableau de bord DGSN</h3>
+                                <p>Gestion centralisée des actualités, services, contacts, dossiers et CNI produites.
+                                </p>
+                            </div>
+                            <button id="logoutBtn" class="btn btn-danger" type="button">Déconnexion</button>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card"><span id="statActualites">0</span><small>Actualités</small></div>
+                            <div class="stat-card"><span id="statServices">0</span><small>Services</small></div>
+                            <div class="stat-card"><span id="statContacts">0</span><small>Contacts</small></div>
+                            <div class="stat-card"><span id="statDossiers">0</span><small>Dossiers</small></div>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <article class="panel-card">
+                                <h3>📰 CRUD actualités</h3>
+                                <form id="newsForm" class="form-grid compact-form">
+                                    <input id="newsId" type="hidden" />
+                                    <input id="newsTitle" type="text" placeholder="Titre" required />
+                                    <input id="newsCategory" type="text" placeholder="Catégorie" required />
+                                    <textarea id="newsSummary" rows="2" placeholder="Résumé" required></textarea>
+                                    <textarea id="newsContent" rows="4" placeholder="Contenu complet"
+                                        required></textarea>
+                                    <button class="btn btn-primary" type="submit">Enregistrer</button>
+                                </form>
+                                <div id="adminActualitesList" class="admin-list"></div>
+                            </article>
+
+                            <article class="panel-card">
+                                <h3>🏢 CRUD services</h3>
+                                <form id="serviceForm" class="form-grid compact-form">
+                                    <input id="serviceId" type="hidden" />
+                                    <input id="serviceName" type="text" placeholder="Nom du service" required />
+                                    <input id="serviceBureau" type="text" placeholder="Bureau / direction" required />
+                                    <input id="servicePhone" type="text" placeholder="Téléphone" required />
+                                    <input id="serviceHours" type="text" placeholder="Horaires" required />
+                                    <textarea id="serviceDescription" rows="3" placeholder="Description"
+                                        required></textarea>
+                                    <button class="btn btn-primary" type="submit">Enregistrer</button>
+                                </form>
+                                <div id="adminServicesList" class="admin-list"></div>
+                            </article>
+
+                            <article class="panel-card">
+                                <h3>☎️ CRUD contacts</h3>
+                                <form id="contactForm" class="form-grid compact-form">
+                                    <input id="contactId" type="hidden" />
+                                    <input id="contactServiceName" type="text" placeholder="Nom du service" required />
+                                    <input id="contactPhone" type="text" placeholder="Téléphone" required />
+                                    <input id="contactEmail" type="email" placeholder="Email" required />
+                                    <textarea id="contactAddress" rows="3" placeholder="Adresse / permanence"
+                                        required></textarea>
+                                    <button class="btn btn-primary" type="submit">Enregistrer</button>
+                                </form>
+                                <div id="adminContactsList" class="admin-list"></div>
+                            </article>
+
+                            <article class="panel-card">
+                                <h3>🗂️ Gestion des dossiers</h3>
+                                <form id="dossierAdminForm" class="form-grid compact-form">
+                                    <select id="dossierKind" required>
+                                        <option value="courrier">Courrier administratif</option>
+                                        <option value="cni">CNI / Passeport</option>
+                                    </select>
+                                    <input id="referenceNumber" type="text" placeholder="Référence / récépissé"
+                                        required />
+                                    <input id="citizenName" type="text" placeholder="Nom usager" required />
+                                    <input id="serviceProcessing" type="text" placeholder="Service de traitement" />
+                                    <input id="enrolmentCentre" type="text" placeholder="Centre d’enrôlement" />
+                                    <input id="identificationPost" type="text" placeholder="Poste d’identification" />
+                                    <input id="dateValue" type="date" />
+                                    <input id="estimatedDate" type="date" />
+                                    <select id="statusValue" required>
+                                        <option value="En traitement">En traitement</option>
+                                        <option value="En production">En production</option>
+                                        <option value="Livré">Livré</option>
+                                        <option value="Rejeté">Rejeté</option>
+                                    </select>
+                                    <textarea id="notesValue" rows="3"
+                                        placeholder="Observations / motif de rejet"></textarea>
+                                    <button class="btn btn-primary" type="submit">Ajouter / modifier le dossier</button>
+                                </form>
+                            </article>
+
+                            <article class="panel-card">
+                                <h3>🪪 Gestion CNI produites</h3>
+                                <form id="producedForm" class="form-grid compact-form">
+                                    <input id="producedId" type="hidden" />
+                                    <input id="cniNumber" type="text" placeholder="Numéro CNI" required />
+                                    <input id="fullName" type="text" placeholder="Nom complet" required />
+                                    <input id="producedCentre" type="text" placeholder="Centre d’enrôlement" required />
+                                    <input id="producedPoste" type="text" placeholder="Poste d’identification"
+                                        required />
+                                    <input id="productionDate" type="date" required />
+                                    <select id="retrievalStatus" required>
+                                        <option value="Disponible">Disponible</option>
+                                        <option value="Retirée">Retirée</option>
+                                    </select>
+                                    <button class="btn btn-primary" type="submit">Enregistrer la CNI</button>
+                                </form>
+                                <div id="adminProducedList" class="admin-list"></div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <strong>DGSN Cameroun</strong>
+                <p>Assistant virtuel web institutionnel — démonstration Full Stack sécurisée.</p>
+            </div>
+            <div>
+                <p>Devise : <strong>Loyalisme et Dévouement</strong></p>
+                <p>© 2026 • Police Camerounaise</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
